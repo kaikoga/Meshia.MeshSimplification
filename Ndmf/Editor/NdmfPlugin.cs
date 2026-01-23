@@ -9,6 +9,10 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Pool;
 
+#if ENABLE_ABLET
+using Ablet.API;
+#endif
+
 
 [assembly: ExportsPlugin(typeof(NdmfPlugin))]
 
@@ -25,6 +29,10 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
             InPhase(BuildPhase.Resolving)
                 .Run("Resolve References", context =>
                 {
+#if ENABLE_ABLET
+                    if (AbletSymbols.PreferAblet) return;
+#endif
+
                     var meshiaCascadingMeshSimplifiers = context.AvatarRootObject.GetComponentsInChildren<MeshiaCascadingAvatarMeshSimplifier>(true);
                     foreach (var cascadingMeshSimplifier in meshiaCascadingMeshSimplifiers)
                     {
@@ -38,6 +46,10 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                 .BeforePlugin("com.anatawa12.avatar-optimizer")
                 .Run("Simplify meshes", context =>
                 {
+#if ENABLE_ABLET
+                    if (AbletSymbols.PreferAblet) return;
+#endif
+
                     var meshiaMeshSimplifiers = context.AvatarRootObject.GetComponentsInChildren<MeshiaMeshSimplifier>(true);
 #if ENABLE_MODULAR_AVATAR
                     
