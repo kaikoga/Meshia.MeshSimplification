@@ -1,0 +1,35 @@
+
+{
+    "name": "Meshia.MeshSimplification.Ablet.Editor",
+    "rootNamespace": "Meshia.MeshSimplification.Ablet.Editor",
+    "references": [
+        "Meshia.MeshSimplification.Runtime",
+        "Meshia.MeshSimplification.Ndmf.Runtime",
+        "Ablet.API",
+        "Ablet.Builtin"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "ENABLE_ABLET"
+    ],
+    "versionDefines": [
+        {
+            "name": "net.kaikoga.ablet",
+            "expression": "",
+            "define": "ENABLE_ABLET"
+        },
+        {
+            "name": "nadena.dev.modular-avatar",
+            "expression": "",
+            "define": "ENABLE_MODULAR_AVATAR"
+        }
+    ],
+    "noEngineReferences": false
+}
