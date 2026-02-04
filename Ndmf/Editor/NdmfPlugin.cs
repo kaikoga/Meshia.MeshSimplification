@@ -1,4 +1,5 @@
 #nullable enable
+#if ENABLE_NDMF
 using Meshia.MeshSimplification.Ndmf.Editor;
 using Meshia.MeshSimplification.Ndmf.Editor.Preview;
 using nadena.dev.ndmf;
@@ -24,7 +25,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
 
         protected override void Configure()
         {
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
             InPhase(BuildPhase.Resolving)
                 .Run("Resolve References", context =>
@@ -51,7 +52,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
 #endif
 
                     var meshiaMeshSimplifiers = context.AvatarRootObject.GetComponentsInChildren<MeshiaMeshSimplifier>(true);
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
                     
                     var meshiaCascadingMeshSimplifiers = context.AvatarRootObject.GetComponentsInChildren<MeshiaCascadingAvatarMeshSimplifier>(true);
 #endif
@@ -67,7 +68,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                                 parameters.Add((sourceMesh, meshiaMeshSimplifier.target, meshiaMeshSimplifier.options, null, simplifiedMesh));
                             }
                         }
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
                         foreach (var meshiaCascadingMeshSimplifier in meshiaCascadingMeshSimplifiers)
                         {
@@ -104,7 +105,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                                 UnityEngine.Object.DestroyImmediate(meshiaMeshSimplifier);
                             }
 
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
                             foreach (var meshiaCascadingMeshSimplifier in meshiaCascadingMeshSimplifiers)
                             {
@@ -138,3 +139,4 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
         }
     }
 }
+#endif

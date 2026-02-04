@@ -63,7 +63,7 @@ namespace Meshia.MeshSimplification.Ablet.Editor.Layers
             context.RootObject.Observe(rootObject =>
             {
                 var meshiaMeshSimplifiers = rootObject.GetComponentsInChildren<MeshiaMeshSimplifier>(true);
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
                 
                 var meshiaCascadingMeshSimplifiers = rootObject.GetComponentsInChildren<MeshiaCascadingAvatarMeshSimplifier>(true);
 #endif
@@ -79,7 +79,7 @@ namespace Meshia.MeshSimplification.Ablet.Editor.Layers
                             parameters.Add((sourceMesh, meshiaMeshSimplifier.target, meshiaMeshSimplifier.options, null, simplifiedMesh));
                         }
                     }
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
                     foreach (var meshiaCascadingMeshSimplifier in meshiaCascadingMeshSimplifiers)
                     {
@@ -116,7 +116,7 @@ namespace Meshia.MeshSimplification.Ablet.Editor.Layers
                             UnityEngine.Object.DestroyImmediate(meshiaMeshSimplifier);
                         }
 
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
                         foreach (var meshiaCascadingMeshSimplifier in meshiaCascadingMeshSimplifiers)
                         {

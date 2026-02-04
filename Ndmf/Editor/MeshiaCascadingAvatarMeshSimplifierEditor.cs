@@ -1,14 +1,17 @@
 #nullable enable
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
 using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
-using Meshia.MeshSimplification.Ndmf.Editor.Preview;
 using UnityEngine.UIElements;
 using UnityEditor.UIElements;
+
+#if ENABLE_MODULAR_AVATAR
+using Meshia.MeshSimplification.Ndmf.Editor.Preview;
+#endif
 
 namespace Meshia.MeshSimplification.Ndmf.Editor
 {
@@ -201,7 +204,11 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                 else
                 {
                     targetPathField.style.display = DisplayStyle.Flex;
+#if ENABLE_MODULAR_AVATAR
                     targetPathField.value = entry.RendererObjectReference.referencePath;
+#elif ENABLE_ABLET
+                    targetPathField.value = entry.RendererObjectPath.RelativePath;
+#endif
                     targetObjectField.style.display = DisplayStyle.None;
                 }
                 
@@ -314,6 +321,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                 return itemRoot;
             };
 
+#if ENABLE_MODULAR_AVATAR 
             ndmfPreviewToggle.SetValueWithoutNotify(MeshiaCascadingAvatarMeshSimplifierPreview.PreviewControlNode.IsEnabled.Value);
             ndmfPreviewToggle.RegisterValueChangedCallback(changeEvent =>
             {
@@ -329,7 +337,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
             {
                 MeshiaCascadingAvatarMeshSimplifierPreview.PreviewControlNode.IsEnabled.OnChange -= onNdmfPreviewEnabledChanged;
             });
-
+#endif
 
             return root;
         }
@@ -386,12 +394,14 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                 triangleCount = -1;
                 return false;
             }
+#if ENABLE_MODULAR_AVATAR
             if (preferPreview && MeshiaCascadingAvatarMeshSimplifierPreview.TriangleCountCache.TryGetValue(targetRenderer, out var triCount))
             {
                 triangleCount = triCount.simplified;
                 return true;
             }
             else
+#endif
             {
                 
                 if (RendererUtility.GetMesh(targetRenderer) is { } mesh)
@@ -413,12 +423,14 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                 triangleCount = -1;
                 return false;
             }
+#if ENABLE_MODULAR_AVATAR
             if (preferPreview && MeshiaCascadingAvatarMeshSimplifierPreview.TriangleCountCache.TryGetValue(targetRenderer, out var triCount))
             {
                 triangleCount = triCount.proxy;
                 return true;
             }
             else
+#endif
             {
                 if (RendererUtility.GetMesh(targetRenderer) is { } mesh)
                 {

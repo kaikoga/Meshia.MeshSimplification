@@ -1,4 +1,5 @@
 #nullable enable
+#if ENABLE_NDMF
 
 using System.Collections;
 using System.Collections.Immutable;
@@ -28,3 +29,4 @@ namespace Meshia.MeshSimplification.Ndmf.Editor.Preview
         }
     }
 }
+#endif

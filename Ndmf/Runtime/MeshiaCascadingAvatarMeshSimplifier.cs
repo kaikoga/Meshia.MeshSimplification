@@ -1,16 +1,23 @@
 #nullable enable
 
-#if ENABLE_MODULAR_AVATAR
+#if ENABLE_MODULAR_AVATAR || ENABLE_ABLET
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using nadena.dev.modular_avatar.core;
 using UnityEngine.Pool;
 using System.Diagnostics.CodeAnalysis;
 using System.Collections;
 using Unity.Mathematics;
+
+#if ENABLE_MODULAR_AVATAR
+using nadena.dev.modular_avatar.core;
+#endif
+
+#if ENABLE_ABLET
+using Ablet.DataObjects;
+#endif
 
 namespace Meshia.MeshSimplification.Ndmf
 {
@@ -162,7 +169,13 @@ namespace Meshia.MeshSimplification.Ndmf
     [Serializable]
     public record MeshiaCascadingAvatarMeshSimplifierRendererEntry
     {
+#if ENABLE_MODULAR_AVATAR
         public AvatarObjectReference RendererObjectReference;
+#endif
+#if ENABLE_ABLET
+        public SerializedTransformPath RendererObjectPath;
+#endif
+        
         public int TargetTriangleCount;
         public MeshSimplifierOptions Options = MeshSimplifierOptions.Default;
         public ulong PreserveBorderEdgesBones =
@@ -208,8 +221,13 @@ namespace Meshia.MeshSimplification.Ndmf
         }
         public MeshiaCascadingAvatarMeshSimplifierRendererEntry(Renderer renderer)
         {
+#if ENABLE_MODULAR_AVATAR
             RendererObjectReference = new AvatarObjectReference();
             RendererObjectReference.Set(renderer.gameObject);
+#endif
+#if ENABLE_ABLET
+            RendererObjectPath = SerializedTransformPath.OfRelativeObject(renderer.transform);
+#endif
             TargetTriangleCount = RendererUtility.GetMesh(renderer)?.GetTriangleCount() ?? 0;
         }
 
@@ -225,7 +243,11 @@ namespace Meshia.MeshSimplification.Ndmf
 
         internal Renderer? GetTargetRenderer(Component container)
         {
+#if ENABLE_MODULAR_AVATAR
             var obj = RendererObjectReference.Get(container);
+#elif ENABLE_ABLET
+            var obj = RendererObjectPath.ResolveNow(container.transform);
+#endif
             if (obj == null) return null;
             return obj.TryGetComponent<Renderer>(out var renderer) && renderer is (MeshRenderer or SkinnedMeshRenderer) ? renderer : null;
         }
@@ -249,7 +271,9 @@ namespace Meshia.MeshSimplification.Ndmf
 
         internal void ResolveReference(Component container)
         {
+#if ENABLE_MODULAR_AVATAR
             RendererObjectReference.Get(container);
+#endif
         }
     }
 

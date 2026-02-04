@@ -1,4 +1,5 @@
 #nullable enable
+#if ENABLE_NDMF
 
 using System;
 using System.Collections.Generic;
@@ -79,3 +80,4 @@ namespace Meshia.MeshSimplification.Ndmf.Editor.Preview
         void IDisposable.Dispose() => UnityEngine.Object.DestroyImmediate(_simplifiedMesh);
     }
 }
+#endif
