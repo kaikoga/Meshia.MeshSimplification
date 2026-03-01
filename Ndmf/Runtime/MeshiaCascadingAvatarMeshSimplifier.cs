@@ -170,11 +170,27 @@ namespace Meshia.MeshSimplification.Ndmf
     public record MeshiaCascadingAvatarMeshSimplifierRendererEntry
     {
 #if ENABLE_MODULAR_AVATAR
-        public AvatarObjectReference RendererObjectReference;
+        [SerializeField]
+        AvatarObjectReference RendererObjectReference;
 #endif
 #if ENABLE_ABLET
-        public SerializedTransformPath RendererObjectPath;
+        [SerializeField]
+        SerializedTransformPath RendererObjectPath;
 #endif
+
+        AvatarObjectReferenceAccess? rendererObjectAccess;
+        public AvatarObjectReferenceAccess RendererObjectAccess => rendererObjectAccess ?? new AvatarObjectReferenceAccess(
+#if ENABLE_MODULAR_AVATAR
+            () => RendererObjectReference,
+#else
+            false,
+#endif
+#if ENABLE_ABLET
+            () => RendererObjectPath
+#else
+            false
+#endif
+        );
         
         public int TargetTriangleCount;
         public MeshSimplifierOptions Options = MeshSimplifierOptions.Default;
@@ -243,11 +259,7 @@ namespace Meshia.MeshSimplification.Ndmf
 
         internal Renderer? GetTargetRenderer(Component container)
         {
-#if ENABLE_MODULAR_AVATAR
-            var obj = RendererObjectReference.Get(container);
-#elif ENABLE_ABLET
-            var obj = RendererObjectPath.ResolveNow(container.transform);
-#endif
+            var obj = RendererObjectAccess.Get(container);
             if (obj == null) return null;
             return obj.TryGetComponent<Renderer>(out var renderer) && renderer is (MeshRenderer or SkinnedMeshRenderer) ? renderer : null;
         }
@@ -271,9 +283,7 @@ namespace Meshia.MeshSimplification.Ndmf
 
         internal void ResolveReference(Component container)
         {
-#if ENABLE_MODULAR_AVATAR
-            RendererObjectReference.Get(container);
-#endif
+            RendererObjectAccess.Resolve(container);
         }
     }
 

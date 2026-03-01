@@ -204,11 +204,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                 else
                 {
                     targetPathField.style.display = DisplayStyle.Flex;
-#if ENABLE_MODULAR_AVATAR
-                    targetPathField.value = entry.RendererObjectReference.referencePath;
-#elif ENABLE_ABLET
-                    targetPathField.value = entry.RendererObjectPath.RelativePath;
-#endif
+                    targetPathField.value = entry.RendererObjectAccess.ReferencePath();
                     targetObjectField.style.display = DisplayStyle.None;
                 }
                 
