@@ -9,7 +9,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
 {
     public static class NdmfPluginCore
     {
-        public static void Run(GameObject avatarRootObject, UnityEngine.Object assetContainer)
+        public static void Run(GameObject avatarRootObject, UnityEngine.Object? assetContainer)
         {
 
             var meshiaMeshSimplifiers = avatarRootObject.GetComponentsInChildren<MeshiaMeshSimplifier>(true);
@@ -57,7 +57,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                         if(meshiaMeshSimplifier.enabled && meshiaMeshSimplifier.TryGetComponent<Renderer>(out var renderer))
                         {
                             var (mesh, target, options, _, simplifiedMesh) = parameters[i++];
-                            AssetDatabase.AddObjectToAsset(simplifiedMesh, assetContainer);
+                            if (assetContainer) AssetDatabase.AddObjectToAsset(simplifiedMesh, assetContainer);
                             RendererUtility.SetMesh(renderer, simplifiedMesh);
                         }
                     }
@@ -75,7 +75,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
                             if (!cascadingTarget.IsValid(meshiaCascadingMeshSimplifier) || !cascadingTarget.Enabled) continue;
                             var renderer = cascadingTarget.GetTargetRenderer(meshiaCascadingMeshSimplifier)!;
                             var (mesh, target, options, _, simplifiedMesh) = parameters[i++];
-                            AssetDatabase.AddObjectToAsset(simplifiedMesh, assetContainer);
+                            if (assetContainer) AssetDatabase.AddObjectToAsset(simplifiedMesh, assetContainer);
                             RendererUtility.SetMesh(renderer, simplifiedMesh);
 
                         }

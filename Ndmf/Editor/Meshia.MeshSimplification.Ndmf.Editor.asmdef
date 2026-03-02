@@ -8,7 +8,8 @@
         "nadena.dev.ndmf.runtime",
         "nadena.dev.modular-avatar.core",
         "Ablet",
-        "Ablet.API"
+        "Ablet.API",
+        "Ablet.Builtin"
     ],
     "includePlatforms": [
         "Editor"
