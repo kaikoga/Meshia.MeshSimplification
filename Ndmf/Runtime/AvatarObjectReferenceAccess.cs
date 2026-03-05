@@ -1,8 +1,14 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using Ablet.DataObjects;
-using nadena.dev.modular_avatar.core;
 using UnityEngine;
+
+#if ENABLE_MODULAR_AVATAR
+using nadena.dev.modular_avatar.core;
+#endif
+
+#if ENABLE_ABLET
+using Ablet.DataObjects;
+#endif
 
 namespace Meshia.MeshSimplification.Ndmf
 {
@@ -46,7 +52,7 @@ namespace Meshia.MeshSimplification.Ndmf
         [SuppressMessage("ReSharper", "JoinDeclarationAndInitializer")]
         public GameObject Get(Component container)
         {
-            GameObject value;
+            GameObject value = null;
 #if ENABLE_MODULAR_AVATAR
             value = GetAor().Get(container);
 #endif
@@ -61,7 +67,7 @@ namespace Meshia.MeshSimplification.Ndmf
 #if ENABLE_MODULAR_AVATAR
             return GetAor().referencePath;
 #elif ENABLE_ABLET 
-            return _getStp().RelativePath;
+            return GetStp().RelativePath;
 #else
             return "";
 #endif
