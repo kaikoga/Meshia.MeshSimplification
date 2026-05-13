@@ -1,13 +1,13 @@
 {
-  "name": "com.ramtype0.meshia.mesh-simplification",
-  "displayName": "Meshia Mesh Simplification",
+  "name": "net.kaikoga.meshia.mesh-simplification.ablet",
+  "displayName": "Meshia Mesh Simplification - Ablet Support",
   "version": "3.1.0",
   "unity": "2022.3",
   "description": "Burst accelerated mesh simplification.",
   "vrchatVersion": "2022.1.1",
   "author": {
-    "name": "Ram.Type-0",
-    "url": "https://github.com/RamType0"
+    "name": "kaikoga",
+    "url": "https://github.com/kaikoga"
   },
   "keywords": [
     "mesh",
