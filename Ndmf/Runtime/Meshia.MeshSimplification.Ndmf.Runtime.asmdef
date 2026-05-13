@@ -6,7 +6,8 @@
         "VRC.SDKBase",
         "nadena.dev.modular-avatar.core",
         "nadena.dev.ndmf.runtime",
-        "Unity.Mathematics"
+        "Unity.Mathematics",
+        "Ablet"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -32,6 +33,11 @@
             "name": "nadena.dev.modular-avatar",
             "expression": "",
             "define": "ENABLE_MODULAR_AVATAR"
+        },
+        {
+            "name": "net.kaikoga.ablet",
+            "expression": "",
+            "define": "ENABLE_ABLET"
         }
     ],
     "noEngineReferences": false

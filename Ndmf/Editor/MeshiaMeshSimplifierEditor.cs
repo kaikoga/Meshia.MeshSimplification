@@ -23,7 +23,7 @@ namespace Meshia.MeshSimplification.Ndmf.Editor
 
             var ndmfNotImportedWarning = root.Q<HelpBox>("NdmfNotImportedWarning");
             DisplayStyle warningDisplayStyle;
-#if ENABLE_NDMF
+#if ENABLE_NDMF || ENABLE_ABLET
             warningDisplayStyle = DisplayStyle.None;
 #else
             warningDisplayStyle = DisplayStyle.Flex;
